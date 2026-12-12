@@ -1,14 +1,18 @@
 
 package com.mycompany.computer;
 
+import java.util.ArrayList;
+import java.util.List;
 
 public class Computer {
-  
+
     private String name;
     private CPU cpu;
     private RAM ram;
     private Storage storage;
     private boolean isOn;
+
+    private List<Connectable> devices;
 
     public Computer(String name, CPU cpu,
                     RAM ram, Storage storage) {
@@ -26,10 +30,11 @@ public class Computer {
         this.ram = ram;
         this.storage = storage;
         this.isOn = false;
+
+        devices = new ArrayList<>();
     }
 
     public void powerOn() {
-
         if (isOn) {
             System.out.println("Computer is already ON.");
             return;
@@ -40,7 +45,6 @@ public class Computer {
     }
 
     public void shutDown() {
-
         if (!isOn) {
             System.out.println("Computer is already OFF.");
             return;
@@ -50,17 +54,16 @@ public class Computer {
         System.out.println("Computer shut down successfully.");
     }
 
-    public void displayPowerStatus() {
+    public boolean isOn() {
+        return isOn;
+    }
 
-        if (isOn) {
-            System.out.println("Power Status: ON");
-        } else {
-            System.out.println("Power Status: OFF");
-        }
+    public void displayPowerStatus() {
+        System.out.println("Power Status: "
+                + (isOn ? "ON" : "OFF"));
     }
 
     public void displaySpecifications() {
-
         System.out.println("\n===== Computer Specifications =====");
 
         System.out.println("Computer Name: " + name);
@@ -78,6 +81,112 @@ public class Computer {
         displayPowerStatus();
     }
 
+    // Peripheral device management
+
+    public void connectDevice(Connectable device) {
+        if (device == null) {
+            System.out.println("Invalid device.");
+            return;
+        }
+
+        if (devices.contains(device)) {
+            System.out.println("Device is already connected.");
+            return;
+        }
+
+        devices.add(device);
+        device.connect();
+    }
+
+    public void disconnectDevice(Connectable device) {
+        if (device == null || !devices.contains(device)) {
+            System.out.println("Device is not connected.");
+            return;
+        }
+
+        device.disconnect();
+        devices.remove(device);
+    }
+
+    public void displayConnectedDevices() {
+        System.out.println("\n--- Connected Devices ---");
+
+        if (devices.isEmpty()) {
+            System.out.println("No devices connected.");
+            return;
+        }
+
+        for (Connectable device : devices) {
+            System.out.println(device.getDeviceName());
+        }
+    }
+
+    // Hardware upgrades
+
+    public boolean replaceCPU(CPU newCPU) {
+        if (isOn) {
+            System.out.println(
+                "Turn OFF the computer before replacing CPU."
+            );
+            return false;
+        }
+
+        if (newCPU == null) {
+            System.out.println("Invalid CPU.");
+            return false;
+        }
+
+        cpu = newCPU;
+        System.out.println("CPU replaced successfully.");
+        return true;
+    }
+
+    public boolean upgradeRAM(RAM newRAM) {
+        if (isOn) {
+            System.out.println(
+                "Turn OFF the computer before upgrading RAM."
+            );
+            return false;
+        }
+
+        if (newRAM == null) {
+            System.out.println("Invalid RAM.");
+            return false;
+        }
+
+        ram = newRAM;
+        System.out.println("RAM upgraded successfully.");
+        return true;
+    }
+
+    public boolean replaceStorage(Storage newStorage) {
+        if (isOn) {
+            System.out.println(
+                "Turn OFF the computer before replacing storage."
+            );
+            return false;
+        }
+
+        if (newStorage == null) {
+            System.out.println("Invalid storage.");
+            return false;
+        }
+
+        storage = newStorage;
+        System.out.println("Storage replaced successfully.");
+        return true;
+    }
+
+    // Storage operations
+
+    public void readStorage(int amount) {
+        storage.readData(amount);
+    }
+
+    public void writeStorage(int amount) {
+        storage.writeData(amount);
+    }
+
     public CPU getCPU() {
         return cpu;
     }
@@ -93,5 +202,4 @@ public class Computer {
     public String getName() {
         return name;
     }
-}  
-
+}

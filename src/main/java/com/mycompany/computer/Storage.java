@@ -1,15 +1,13 @@
 
 package com.mycompany.computer;
 
+public abstract class Storage {
 
-public class Storage {
-    
     private String deviceName;
     private int totalCapacity;
     private int usedCapacity;
 
     public Storage(String deviceName, int totalCapacity) {
-
         if (deviceName == null || deviceName.isEmpty()
                 || totalCapacity <= 0) {
             throw new IllegalArgumentException(
@@ -27,46 +25,31 @@ public class Storage {
     }
 
     public void displaySpecifications() {
-
         System.out.println("Storage Device: " + deviceName);
-
-        System.out.println("Total Capacity: "
-                + totalCapacity + " GB");
-
-        System.out.println("Used Capacity: "
-                + usedCapacity + " GB");
-
-        System.out.println("Available Space: "
-                + getAvailableSpace() + " GB");
+        System.out.println("Total Capacity: " + totalCapacity + " GB");
+        System.out.println("Used Capacity: " + usedCapacity + " GB");
+        System.out.println("Available Space: " + getAvailableSpace() + " GB");
     }
 
     public boolean storeData(int amount) {
-
         if (amount <= 0 || amount > getAvailableSpace()) {
             System.out.println("Invalid storage operation!");
             return false;
         }
 
         usedCapacity += amount;
-
-        System.out.println(amount
-                + " GB stored successfully.");
-
+        System.out.println(amount + " GB stored successfully.");
         return true;
     }
 
     public boolean removeData(int amount) {
-
         if (amount <= 0 || amount > usedCapacity) {
             System.out.println("Invalid remove operation!");
             return false;
         }
 
         usedCapacity -= amount;
-
-        System.out.println(amount
-                + " GB removed successfully.");
-
+        System.out.println(amount + " GB removed successfully.");
         return true;
     }
 
@@ -81,5 +64,8 @@ public class Storage {
     public int getUsedCapacity() {
         return usedCapacity;
     }
-}
 
+    public abstract void readData(int amount);
+
+    public abstract void writeData(int amount);
+}

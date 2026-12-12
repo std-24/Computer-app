@@ -1,9 +1,9 @@
 
 package com.mycompany.computer;
 
+
 public class CPU {
-   
-    private String model;
+     private String model;
     private int numberOfCores;
     private double clockSpeed;
     private double accumulator;

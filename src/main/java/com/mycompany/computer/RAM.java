@@ -1,10 +1,8 @@
 
 package com.mycompany.computer;
 
-
-   public class RAM {
-
-    private int totalCapacity;
+public class RAM {
+   private int totalCapacity;
     private int usedMemory;
 
     public RAM(int totalCapacity) {
@@ -70,5 +68,5 @@ package com.mycompany.computer;
 
     public int getUsedMemory() {
         return usedMemory;
-    }
+    }  
 }
