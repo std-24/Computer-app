@@ -1,4 +1,3 @@
-
 package com.mycompany.computer;
 
 import java.util.ArrayList;
@@ -81,8 +80,6 @@ public class Computer {
         displayPowerStatus();
     }
 
-    // Peripheral device management
-
     public void connectDevice(Connectable device) {
         if (device == null) {
             System.out.println("Invalid device.");
@@ -120,8 +117,6 @@ public class Computer {
             System.out.println(device.getDeviceName());
         }
     }
-
-    // Hardware upgrades
 
     public boolean replaceCPU(CPU newCPU) {
         if (isOn) {
@@ -177,14 +172,53 @@ public class Computer {
         return true;
     }
 
-    // Storage operations
-
     public void readStorage(int amount) {
         storage.readData(amount);
     }
 
     public void writeStorage(int amount) {
         storage.writeData(amount);
+    }
+
+    public void runProgram(Program program) throws ComputerException {
+        if (program == null) {
+            throw new InvalidInstructionException("Program cannot be null.");
+        }
+
+        if (!isOn) {
+            throw new ComputerPoweredOffException(
+                    "Cannot execute program '" + program.getName()
+                    + "' while computer is OFF."
+            );
+        }
+
+        int requiredMem = program.getRequiredMemory();
+        if (requiredMem <= 0 || requiredMem > ram.getAvailableMemory()) {
+            throw new InsufficientMemoryException(
+                    "Insufficient RAM for program '" + program.getName()
+                    + "'. Required: " + requiredMem
+                    + " MB, Available: " + ram.getAvailableMemory() + " MB."
+            );
+        }
+
+        System.out.println("Program: " + program.getName());
+        System.out.println("Loading program into RAM...");
+
+        boolean allocated = false;
+        try {
+            allocated = ram.allocateMemory(requiredMem);
+            if (!allocated) {
+                throw new InsufficientMemoryException(
+                        "Failed to allocate RAM for program."
+                );
+            }
+            cpu.executeProgram(program, ram);
+        } finally {
+            if (allocated) {
+                ram.releaseMemory(requiredMem);
+                System.out.println("Memory released.");
+            }
+        }
     }
 
     public CPU getCPU() {

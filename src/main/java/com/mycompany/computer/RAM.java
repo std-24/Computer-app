@@ -1,9 +1,10 @@
-
 package com.mycompany.computer;
 
 public class RAM {
-   private int totalCapacity;
+
+    private int totalCapacity;
     private int usedMemory;
+    private final int[] memoryCells;
 
     public RAM(int totalCapacity) {
 
@@ -15,6 +16,8 @@ public class RAM {
 
         this.totalCapacity = totalCapacity;
         this.usedMemory = 0;
+        int cellCount = Math.max(totalCapacity * 16, 256);
+        this.memoryCells = new int[cellCount];
     }
 
     public int getAvailableMemory() {
@@ -62,11 +65,31 @@ public class RAM {
         return true;
     }
 
+    public void writeAddress(int address, int value)
+            throws InvalidMemoryAddressException {
+        if (address < 0 || address >= memoryCells.length) {
+            throw new InvalidMemoryAddressException(
+                    "Invalid RAM write address: " + address
+            );
+        }
+        memoryCells[address] = value;
+    }
+
+    public int readAddress(int address)
+            throws InvalidMemoryAddressException {
+        if (address < 0 || address >= memoryCells.length) {
+            throw new InvalidMemoryAddressException(
+                    "Invalid RAM read address: " + address
+            );
+        }
+        return memoryCells[address];
+    }
+
     public int getTotalCapacity() {
         return totalCapacity;
     }
 
     public int getUsedMemory() {
         return usedMemory;
-    }  
+    }
 }
